@@ -1,0 +1,164 @@
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--color-bg);
+}
+
+.dashboard-main {
+  flex: 1;
+  width: 100%;
+  padding: 10px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-hero {
+  text-align: left;
+  margin-bottom: 0px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.dashboard-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: var(--space-4);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
+.dashboard-subheading {
+  font-size: 1.1rem;
+  color: var(--color-gray-500);
+  max-width: 520px;
+  font-weight: 500;
+}
+
+/* Cascading Grid Layout */
+.entity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-8);
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Stagger animation for cards */
+.entity-grid > div:nth-child(1) {
+  animation: cascadeIn 0.6s ease-out 0.1s both;
+  transform-origin: left center;
+}
+
+.entity-grid > div:nth-child(2) {
+  animation: cascadeIn 0.6s ease-out 0.25s both;
+  transform-origin: center center;
+}
+
+.entity-grid > div:nth-child(3) {
+  animation: cascadeIn 0.6s ease-out 0.4s both;
+  transform-origin: right center;
+}
+
+@keyframes cascadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Decorative background elements */
+.dashboard-main::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 201, 255, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: floatBg 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+.dashboard-main::after {
+  content: '';
+  position: absolute;
+  bottom: -15%;
+  left: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(64, 112, 244, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: floatBg 10s ease-in-out infinite reverse;
+  z-index: 0;
+}
+
+@keyframes floatBg {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, 30px); }
+}
+
+@media (max-width: 768px) {
+  .dashboard-main {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .dashboard-hero {
+    margin-bottom: var(--space-10);
+  }
+
+  .dashboard-heading {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+  }
+
+  .entity-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .entity-grid > div:nth-child(1),
+  .entity-grid > div:nth-child(2),
+  .entity-grid > div:nth-child(3) {
+    transform-origin: center center;
+    animation: mobileSlideIn 0.5s ease-out both;
+  }
+
+  .entity-grid > div:nth-child(1) { animation-delay: 0.1s; }
+  .entity-grid > div:nth-child(2) { animation-delay: 0.2s; }
+  .entity-grid > div:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes mobileSlideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}

@@ -1,0 +1,337 @@
+/* ─────────────────────────────────────────────────────────────
+   GuidelinesModal — 3D spatial light-glass treatment.
+   Scoped under .guidelines-modal-3d so it does not bleed into
+   other modals that share .modal-overlay / .modal-panel.
+   Uses project tokens: --color-primary #4070f4, --color-bg #f0faff,
+   --color-surface #ffffff, --color-dark #1a1a2e, gray ramp 100-900.
+   ───────────────────────────────────────────────────────────── */
+
+.guidelines-modal-3d {
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  /* Soft tinted scrim — light blue glass over the page */
+  background: rgba(64, 112, 244, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.guidelines-modal-3d .gm3d-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(240, 250, 255, 0.88) 100%
+    );
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  /* Crisp white inner edge to mimic light catching the glass */
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-2xl);
+  box-shadow:
+    0 30px 80px -20px rgba(26, 26, 46, 0.22),
+    0 10px 24px -12px rgba(64, 112, 244, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 0 1px rgba(64, 112, 244, 0.06);
+  transform-style: preserve-3d;
+  will-change: transform;
+  color: var(--color-dark);
+  /* Clip sheen + rounded corners; body handles its own scroll */
+  overflow: hidden;
+}
+
+/* Dynamic cursor-tracked sheen — a soft white highlight on the glass */
+.gm3d-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.18) 30%,
+    transparent 65%
+  );
+  transform: translateZ(1px);
+  z-index: 1;
+}
+
+/* ── Header (fixed) ── */
+.guidelines-modal-3d .gm3d-header {
+  position: relative;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--color-gray-200);
+  transform: translateZ(20px);
+  transform-style: preserve-3d;
+  z-index: 3;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+}
+
+.guidelines-modal-3d .gm3d-header h2 {
+  color: var(--color-dark);
+  letter-spacing: 0.2px;
+}
+
+/* ── Close button: raised glass pebble that sinks into a well on press ── */
+.guidelines-modal-3d .gm3d-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(241, 245, 249, 0.9) 100%
+  );
+  border: 1px solid var(--color-gray-200);
+  border-radius: 50%;
+  color: var(--color-gray-700);
+  box-shadow:
+    0 4px 10px -2px rgba(26, 26, 46, 0.12),
+    0 1px 2px rgba(26, 26, 46, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(26, 26, 46, 0.04);
+  transform: translateZ(32px);
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.guidelines-modal-3d .gm3d-close:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(240, 250, 255, 0.95) 100%
+  );
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary-light);
+  box-shadow:
+    0 6px 14px -2px rgba(64, 112, 244, 0.22),
+    0 1px 2px rgba(26, 26, 46, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transform: translateZ(36px);
+}
+
+.guidelines-modal-3d .gm3d-close:active {
+  background: var(--color-gray-100);
+  color: var(--color-gray-900);
+  border-color: var(--color-gray-300);
+  box-shadow:
+    inset 0 3px 6px rgba(26, 26, 46, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.6);
+  transform: translateZ(20px);
+}
+
+.guidelines-modal-3d .gm3d-close:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 3px rgba(64, 112, 244, 0.35),
+    0 4px 10px -2px rgba(26, 26, 46, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* ── Body (scrollable region) ── */
+.guidelines-modal-3d .gm3d-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  transform-style: preserve-3d;
+  z-index: 2;
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+
+/* WebKit scrollbar — subtle, on-brand */
+.guidelines-modal-3d .gm3d-body::-webkit-scrollbar {
+  width: 10px;
+}
+.guidelines-modal-3d .gm3d-body::-webkit-scrollbar-track {
+  background: transparent;
+  margin: var(--space-2) 0;
+}
+.guidelines-modal-3d .gm3d-body::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.guidelines-modal-3d .gm3d-body::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+.guidelines-modal-3d .gm3d-lede {
+  color: var(--color-gray-700);
+  font-size: 0.92rem;
+  transform: translateZ(10px);
+  margin: 0;
+}
+
+/* ── Guideline cards: lifted light-glass tiles ── */
+.guidelines-modal-3d .gm3d-card {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(241, 245, 249, 0.85) 100%
+  );
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 6px 14px -10px rgba(26, 26, 46, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+}
+
+.guidelines-modal-3d .gm3d-card:hover {
+  border-color: var(--color-primary-light);
+}
+
+.guidelines-modal-3d .gm3d-card-icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+  filter: drop-shadow(0 4px 6px rgba(64, 112, 244, 0.25));
+  transform: translateZ(8px);
+  will-change: transform;
+}
+
+.guidelines-modal-3d .gm3d-card-text {
+  transform: translateZ(4px);
+}
+
+.guidelines-modal-3d .gm3d-card-text h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: var(--color-dark);
+  letter-spacing: 0.1px;
+}
+
+.guidelines-modal-3d .gm3d-card-text p {
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--color-gray-700);
+  margin: 0;
+}
+
+/* ── Footer (fixed) ── */
+.guidelines-modal-3d .gm3d-footer {
+  position: relative;
+  flex-shrink: 0;
+  border-top: 1px solid var(--color-gray-200);
+  transform: translateZ(24px);
+  transform-style: preserve-3d;
+  z-index: 3;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+}
+
+/* ── Tactile mechanical accept button ──
+   Two-layer key: gradient cap sitting on a darker offset "side".
+   whileTap drops the cap; CSS shrinks the side so it visibly compresses. */
+.guidelines-modal-3d .gm3d-accept {
+  --btn-bg: var(--color-primary);
+  --btn-bg-hi: var(--color-primary-light);
+  --btn-edge: var(--color-primary-dark);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+  color: #ffffff;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 14px 22px rgba(64, 112, 244, 0.32));
+  transition: filter 180ms ease;
+}
+
+.guidelines-modal-3d .gm3d-accept-face {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.2px;
+  background: linear-gradient(180deg, var(--btn-bg-hi) 0%, var(--btn-bg) 100%);
+  border-radius: 12px;
+  box-shadow:
+    0 6px 0 0 var(--btn-edge),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 4px rgba(26, 26, 46, 0.18);
+  transition: box-shadow 120ms ease;
+}
+
+.guidelines-modal-3d .gm3d-accept:hover .gm3d-accept-face {
+  box-shadow:
+    0 6px 0 0 var(--btn-edge),
+    0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 4px rgba(26, 26, 46, 0.2);
+}
+
+.guidelines-modal-3d .gm3d-accept:active {
+  filter: drop-shadow(0 6px 10px rgba(64, 112, 244, 0.28));
+}
+
+.guidelines-modal-3d .gm3d-accept:active .gm3d-accept-face {
+  box-shadow:
+    0 2px 0 0 var(--btn-edge),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 2px rgba(26, 26, 46, 0.22);
+}
+
+.guidelines-modal-3d .gm3d-accept:focus-visible {
+  outline: none;
+}
+
+.guidelines-modal-3d .gm3d-accept:focus-visible .gm3d-accept-face {
+  box-shadow:
+    0 6px 0 0 var(--btn-edge),
+    0 0 0 3px rgba(64, 112, 244, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Respect reduced motion: drop the tilt / depth for sensitive users */
+@media (prefers-reduced-motion: reduce) {
+  .guidelines-modal-3d .gm3d-panel {
+    transform: none !important;
+  }
+  .guidelines-modal-3d .gm3d-card,
+  .guidelines-modal-3d .gm3d-card-icon,
+  .guidelines-modal-3d .gm3d-header,
+  .guidelines-modal-3d .gm3d-footer,
+  .guidelines-modal-3d .gm3d-lede {
+    transform: none !important;
+  }
+  .gm3d-sheen { display: none; }
+}

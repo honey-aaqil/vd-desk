@@ -1,0 +1,389 @@
+/* =========================================================
+   EntityCoverflow — Clean 3D Glass Carousel (no glare)
+   ========================================================= */
+
+/* ---------- Wrapper ---------- */
+.entity-coverflow-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 530px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0px 24px 0px;
+  background: linear-gradient(180deg, #f0faff 0%, #ffffff 60%, #eaf4ff 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- 3D Scene ---------- */
+.coverflow-scene {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 520px;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  z-index: 5;
+}
+.coverflow-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+/* ---------- Card wrapper ---------- */
+.coverflow-card-wrapper {
+  position: absolute;
+  width: 320px;
+  height: 440px;
+  left: 50%;
+  top: 50%;
+  margin-left: -160px;
+  margin-top: -220px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  outline: none;
+}
+/* The active card is already visually distinct (front, full scale). No
+   extra focus ring needed — and the previous blue box-shadow lingered after
+   click because focus stuck around. */
+.coverflow-card-wrapper:focus-visible{ outline: none; }
+
+/* ---------- Card body — same crisp look on every card ---------- */
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  padding: 30px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(64, 112, 244, 0.12);
+  
+}
+
+/* Top accent bar */
+.card-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #4070f4, transparent);
+}
+
+/* ---------- Content ---------- */
+.card-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+/* Logo */
+.card-logo {
+  width: auto;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+  padding: 2px;
+  margin-top: 4px;
+  background-color: transparent;
+}
+.card-logo.is-vdart {
+  padding-right: 35px !important;
+}
+.logo-image {
+  width: 60%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.logo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #4070f4, #7094ff);
+  border-radius: 12px;
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  font-family: 'Outfit', system-ui, sans-serif;
+  letter-spacing: -1px;
+}
+
+/* Title */
+.card-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f1c3f;
+  margin: 6px 0 0;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+}
+
+/* Eyebrow */
+.card-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #4070f4;
+  padding: 4px 12px;
+  background: rgba(64, 112, 244, 0.08);
+  border-radius: 100px;
+}
+
+/* Description */
+.card-description {
+  font-size: 14px;
+  color: #4a5878;
+  line-height: 1.55;
+  margin: 0;
+  max-height: 78px;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  padding: 0 4px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* CTA hint (active card pre-tap) */
+.card-cta-hint {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4070f4;
+  padding: 9px 18px;
+  background: #f0f5ff;
+  border: 1px solid rgba(64, 112, 244, 0.22);
+  border-radius: 100px;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- Action buttons ---------- */
+.card-actions {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.action-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 13px;
+  font-family: 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+.action-icon-wrap {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.action-label { flex: 1; letter-spacing: 0.1px; }
+.action-arrow {
+  opacity: 0.7;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Primary (LinkedIn) */
+.action-primary {
+  background: #4070f4;
+  color: white;
+  box-shadow: 0 6px 16px rgba(64, 112, 244, 0.25);
+}
+.action-primary .action-icon-wrap { background: rgba(255, 255, 255, 0.18); }
+.action-primary:hover {
+  background: #355fd9;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(64, 112, 244, 0.32);
+}
+.action-primary:hover .action-arrow { transform: translateX(3px); opacity: 1; }
+
+/* Secondary (Email) */
+.action-secondary {
+  background: #ffffff;
+  color: #0f1c3f;
+  border-color: rgba(64, 112, 244, 0.25);
+}
+.action-secondary .action-icon-wrap {
+  background: rgba(64, 112, 244, 0.1);
+  color: #4070f4;
+}
+.action-secondary:hover {
+  background: #f6faff;
+  border-color: rgba(64, 112, 244, 0.45);
+  transform: translateY(-1px);
+}
+.action-secondary:hover .action-arrow { transform: translateX(3px); opacity: 1; }
+
+/* ---------- Side navigation arrows ---------- */
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(64, 112, 244, 0.18);
+  background: #ffffff;
+  color: #4070f4;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  box-shadow: 0 6px 18px rgba(20, 40, 100, 0.08);
+  transition: all 0.2s ease;
+}
+.nav-arrow:hover {
+  background: #4070f4;
+  color: white;
+  border-color: #4070f4;
+  transform: translateY(-50%) scale(1.06);
+  box-shadow: 0 12px 26px rgba(64, 112, 244, 0.3);
+}
+.nav-arrow:active { transform: translateY(-50%) scale(0.96); }
+.nav-arrow-left  { left: 32px; }
+.nav-arrow-right { right: 32px; }
+
+/* ---------- Bottom controls ---------- */
+
+.dot-indicators { display: flex; gap: 10px; align-items: center; }
+.dot-indicator {
+  width: 28px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dot-indicator-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(64, 112, 244, 0.25);
+  transition: all 0.3s ease;
+}
+.dot-indicator:hover .dot-indicator-inner {
+  background: rgba(64, 112, 244, 0.5);
+  transform: scale(1.15);
+}
+.dot-indicator.is-active .dot-indicator-inner {
+  width: 28px;
+  height: 8px;
+  border-radius: 100px;
+  background: #4070f4;
+}
+.active-entity-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #0f1c3f;
+  font-family: 'Outfit', 'Inter', sans-serif;
+}
+.coverflow-hint {
+  font-size: 11.5px;
+  color: #6b7896;
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.coverflow-hint kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4070f4;
+  background: #ffffff;
+  border: 1px solid rgba(64, 112, 244, 0.22);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(20, 40, 100, 0.06);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .nav-arrow-left  { left: 16px; }
+  .nav-arrow-right { right: 16px; }
+}
+@media (max-width: 768px) {
+  .entity-coverflow-wrapper { padding: 48px 16px 36px; min-height: 620px; }
+  .coverflow-scene { height: 460px; }
+  .coverflow-card-wrapper {
+    width: 280px; height: 400px;
+    margin-left: -140px; margin-top: -200px;
+  }
+  .card { padding: 26px 22px 20px; border-radius: 20px; }
+  .card-title { font-size: 20px; }
+  .card-logo { width: 76px; height: 76px; }
+  .nav-arrow { width: 42px; height: 42px; }
+}
+@media (max-width: 520px) {
+  .entity-coverflow-wrapper { min-height: 560px; }
+  .coverflow-scene { height: 400px; }
+  .coverflow-card-wrapper {
+    width: 240px; height: 360px;
+    margin-left: -120px; margin-top: -180px;
+  }
+  .card { padding: 22px 18px 18px; }
+  .card-title { font-size: 18px; }
+  .card-description { font-size: 11.5px; -webkit-line-clamp: 3; }
+  .card-logo { width: 66px; height: 66px; }
+  .nav-arrow-left  { left: 8px; }
+  .nav-arrow-right { right: 8px; }
+  .nav-arrow { width: 38px; height: 38px; }
+}
+
+/* ---------- A11y & motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .coverflow-card-wrapper { transition: none !important; }
+}

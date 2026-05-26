@@ -1,0 +1,32 @@
+
+# Service account key files — never commit private keys
+pages/api/service-account.json
+pages/api/service_account.json
+
+# Cached OAuth2 token
+pages/api/.sheets_token_cache.json
+
+# Environment files — contain credentials and secrets.
+# Commit .env.example only.
+.env
+.env.local
+.env.*.local
+pages/.env
+pages/.env.local
+pages/.env.*.local
+!.env.example
+!pages/.env.example
+
+# Log files
+*.log
+pages/api/error_log
+pages/api/error_log.txt
+pages/api/session_debug.log
+pages/upload_errors.log
+pages/registration.log
+pages/registration_errors.log
+pages/session_debug.log
+pages/session_errors.log
+
+# Node
+frontend/node_modules
